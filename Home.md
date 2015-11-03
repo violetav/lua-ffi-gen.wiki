@@ -14,7 +14,7 @@ In order to use the plugin, you have to acquire Clang/LLVM source code, apply th
     `cd llvm/tools/clang/examples/`  
     `tar xf lua-ffi-gen.tgz`
 
-3. Rename the created folder to [ffi-gen](###### Plugin name).
+3. Rename the created folder to [ffi-gen](Plugin name).
 4. Apply the patch to clang:
 
     `cd ..`  
@@ -50,7 +50,7 @@ test.c
 `#include "test.h"`  
 `void foo(TS ts);`
 
-You should mark the function with the [ffibinding attribute](###### ffibinding attribute):
+You should mark the function with the [ffibinding attribute](ffibinding attribute):
 
 `__attribute__((ffibinding))`  
 `void foo(TS ts);`  
@@ -88,7 +88,7 @@ There are several command line options that have been added to Clang to ease the
 
 **ffi-gen-destdir** *path_to_dest_dir* - use this parameter to specify the destination directory for the output Lua file.  
 
-**ffi-gen-blacklist** *blacklist_file_name* - use this parameter to specify the blacklist file name. The blacklist file is a .txt file that contains a [list of declarations](###### Blacklist) that must not end up in the generated Lua file.
+**ffi-gen-blacklist** *blacklist_file_name* - use this parameter to specify the blacklist file name. The blacklist file is a .txt file that contains a [list of declarations](Blacklist) that must not end up in the generated Lua file.
 
 **ffi-gen-test** - use this parameter to run the plugin in test mode. That means that bindings will be generated for each function found in the source code.
 
