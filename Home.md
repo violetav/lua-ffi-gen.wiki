@@ -31,11 +31,18 @@ In order to use the plugin, you have to acquire Clang/LLVM source code, apply th
 
     `build/Release+Asserts/lib/ffi-gen.so` 
 
+###### Plugin name
+Name of the plugin and its directory is set to *ffi-gen* in the provided Clang patch. If you rename the plugin directory, you should make appropriate changes to the provided Clang patch (substitute "ffi-gen" with new directory name in Makefile and CMakeLists.txt).  
+If you wish to change the name of the plugin, you have to change the library name in the Makefile, so it will be found on the following path:   
+`build/Release+Asserts/lib/my_new_plugin_name.so`    
+The provided Clang patch contains custom options added to Clang which ease the usage of the implemented plugin (shorten the number of arguments passed on the command line). If you change the plugin name, and want to use these custom options, you should make appropriate changes to the lib/Driver/Tools.cpp file (substitute "/../lib/ffi-gen.so" with the appropriate path to the plugin, and replace all occurrences of "-plugin-arg-ffi-gen" with "-plugin-arg-*my_new_plugin_name*").
+
+
 ### Using the plugin
 Once you have built Clang/LLVM with the plugin, you can start using it! 
 For example, if you wish to get bindings for function **foo** in the following C code:  
 
-test.h
+#### test.h
 ---------
 `struct S {`  
   `int x;`  
@@ -45,7 +52,7 @@ test.h
   `struct S s;`  
 `} TS;`  
 
-test.c
+#### test.c
 ---------
 `#include "test.h"`  
 `void foo(TS ts);`
@@ -61,7 +68,7 @@ Next, you should build the C source code with Clang, and add an option to your c
 
 This will generate the following Lua file:
 
-main_gen_ffi.lua
+#### main_gen_ffi.lua
 ---------
 `ffi = require("ffi")`  
 `ffi.cdef[[`  
@@ -92,11 +99,6 @@ There are several command line options that have been added to Clang to ease the
 
 **ffi-gen-test** - use this parameter to run the plugin in test mode. That means that bindings will be generated for each function found in the source code.
 
-###### Plugin name
-Name of the plugin and its directory is set to *ffi-gen* in the provided Clang patch. If you rename the plugin directory, you should make appropriate changes to the provided Clang patch (substitute "ffi-gen" with new directory name in Makefile and CMakeLists.txt).  
-If you wish to change the name of the plugin, you have to change the library name in the Makefile, so it will be found on the following path:   
-`build/Release+Asserts/lib/my_new_plugin_name.so`    
-The provided Clang patch contains custom options added to Clang which ease the usage of the implemented plugin (shorten the number of arguments passed on the command line). If you change the plugin name, and want to use these custom options, you should make appropriate changes to the lib/Driver/Tools.cpp file (substitute "/../lib/ffi-gen.so" with the appropriate path to the plugin, and replace all occurrences of "-plugin-arg-ffi-gen" with "-plugin-arg-*my_new_plugin_name*").
 
 ###### ffibinding attribute  
 You can mark functions, structures, unions and enumerations with the ffibinding attribute.
@@ -107,4 +109,22 @@ Declarations that should not end up in the generated Lua file should be stated i
 `MyStruct`     - typedef name  
 `struct S`     - structure/union  
 `enum MyEnum`  - enumeration  
+
+### ffi-combine
+
+ffi-combine.lua is a Lua script that combines multiple generated Lua files. It takes declarations stated in the ffi.cdef block from input Lua files and stores them in the output Lua file, while avoiding duplicate declarations (it copies a declaration only once, if it comes across it again, it will ignore the declaration).  
+Example usage:
+
+lua ffi-combine.lua file1.lua file2.lua --output=output.lua
+
+In the line above, file1.lua and file2.lua are the input Lua files, and the output file is specified with the *--output* option. Supported options by the ffi-combine.lua script:  
+
+  **--output** *filename*  - specifies the output file name. Default is *out.lua*.  
+
+  **--header** *filename*  - specifies the header file name. Contents of the header file are copied to the top of the output Lua file. If the header file contains a token "<source-files>", and one or more input Lua files also contain a header with lines starting with ">> ", those lines will be copied to the output Lua file, starting from the line where the mentioned token is found.
+  
+
+
+
+
 
