@@ -115,7 +115,7 @@ Declarations that should not end up in the generated Lua file should be stated i
 ffi-combine.lua is a Lua script that combines multiple generated Lua files. It takes declarations stated in the ffi.cdef block from input Lua files and stores them in the output Lua file, while avoiding duplicate declarations (it copies a declaration only once, if it comes across it again, it will ignore the declaration).  
 Example usage:
 
-lua ffi-combine.lua file1.lua file2.lua --output=output.lua
+`lua ffi-combine.lua file1.lua file2.lua --output=output.lua`
 
 In the line above, file1.lua and file2.lua are the input Lua files, and the output file is specified with the *--output* option. Supported options by the ffi-combine.lua script:  
 
